@@ -1,0 +1,48 @@
+{
+  "name": "promptvault-snippet-deck",
+  "version": "1.0.0",
+  "description": "System Tray & Menu Bar Prompt Manager with Dynamic Variable Replacement",
+  "main": "main-electron.js",
+  "scripts": {
+    "start": "electron .",
+    "build:mac": "electron-builder --mac zip",
+    "build:win": "electron-builder --win zip",
+    "build:dir": "electron-builder --dir"
+  },
+  "keywords": [
+    "prompt-manager",
+    "snippets",
+    "chatgpt",
+    "midjourney",
+    "electron",
+    "tray-app",
+    "productivity"
+  ],
+  "author": "PromptVault Team",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^31.3.1",
+    "electron-builder": "^24.13.3"
+  },
+  "dependencies": {
+    "electron-store": "^8.2.0"
+  },
+  "build": {
+    "appId": "com.promptvault.deck",
+    "productName": "PromptVault",
+    "mac": {
+      "category": "public.app-category.productivity",
+      "target": ["zip"]
+    },
+    "win": {
+      "target": ["zip"]
+    },
+    "directories": {
+      "output": "dist_build"
+    },
+    "files": [
+      "main-electron.js",
+      "src/**/*"
+    ]
+  }
+}
