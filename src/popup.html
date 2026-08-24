@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quick Search</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 12px;
+      background: #08090c;
+      color: #ffffff;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .popup-container {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      height: 100%;
+    }
+    .popup-tabs {
+      display: flex;
+      background: #12141c;
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .popup-tab {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 5px 8px;
+      background: none;
+      border: none;
+      border-radius: 6px;
+      color: #71717a;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .popup-tab.active {
+      background: #1e2230;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .popup-search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .popup-search-box svg {
+      position: absolute;
+      left: 12px;
+      color: #71717a;
+    }
+    .popup-search-box input {
+      width: 100%;
+      padding: 8px 12px 8px 32px;
+      background: #12141c;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+      color: #ffffff;
+      font-size: 12px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .popup-search-box input:focus {
+      border-color: #f59e0b;
+    }
+    .popup-results {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 205px;
+      overflow-y: auto;
+    }
+    .popup-card {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 8px 10px;
+      background: #11131a;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+      position: relative;
+    }
+    .popup-card:hover, .popup-card.selected {
+      background: #1a1d27;
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+    .popup-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .popup-card-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .popup-card-badge {
+      font-size: 10px;
+      color: #fbbf24;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      padding: 1px 5px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .popup-slot-badge {
+      font-size: 9px;
+      font-weight: 700;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+    .usage-badge {
+      font-size: 10px;
+      color: #f97316;
+      background: rgba(249, 115, 22, 0.12);
+      border: 1px solid rgba(249, 115, 22, 0.3);
+      padding: 1px 5px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-weight: 600;
+    }
+    .popup-card-snippet {
+      font-size: 11px;
+      color: #a1a1aa;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .popup-empty {
+      padding: 16px;
+      text-align: center;
+      font-size: 12px;
+      color: #71717a;
+    }
+    .popup-footer-tip {
+      font-size: 10px;
+      color: #71717a;
+      text-align: center;
+      margin-top: 2px;
+    }
+    .popup-footer-tip kbd {
+      background: #18181b;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 3px;
+      padding: 1px 4px;
+      color: #e4e4e7;
+    }
+  </style>
+</head>
+<body>
+  <div class="popup-container">
+    <div class="popup-tabs">
+      <button class="popup-tab active" data-tab="most-used">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>
+        <span>Most Used</span>
+      </button>
+      <button class="popup-tab" data-tab="pinned">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2"><line x1="12" y1="17" x2="12" y2="22"></line><path d="M5 17h14l-1.5-6H19V4H5v7h1.5L5 17z"></path></svg>
+        <span>Pinned</span>
+      </button>
+    </div>
+    <div class="popup-search-box">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      <input type="text" id="popup-input" placeholder="Quick search prompts..." autofocus>
+    </div>
+    <div id="popup-results" class="popup-results">
+      <!-- Top 3 results rendered dynamically -->
+    </div>
+    <div class="popup-footer-tip">
+      <kbd>Cmd+1..3</kbd> slot copy • <kbd>Enter</kbd> copy • <kbd>Cmd+Enter</kbd> fill vars ({ })
+    </div>
+  </div>
+
+  <script src="prompts_data.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
